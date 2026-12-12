@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>海上列车 · Ocean Express</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}
+:root{--edge:clamp(20px,3.2vw,58px);--glass:rgba(19,30,59,.48)}
+body{margin:0;background:linear-gradient(#566bbd,#ffbfa8,#354a7e);color:white;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;overflow:hidden}
+#sea,.veil{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#sea:active{cursor:grabbing}
+.veil{pointer-events:none;background:linear-gradient(180deg,#21173633,transparent 22%,transparent 72%,#13204245),radial-gradient(ellipse,transparent 59%,#11123820)}
+header{position:fixed;top:calc(var(--edge) * .85 + env(safe-area-inset-top));left:var(--edge);right:var(--edge);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand{display:flex;align-items:center;gap:14px;filter:drop-shadow(0 2px 8px #25194955)}
+h1{font:600 clamp(22px,2.05vw,34px)/1.25 "Noto Serif CJK SC","Songti SC",SimSun,serif;letter-spacing:.19em;margin:0}
+small{display:block;font:500 clamp(9px,.7vw,12px) Arial;letter-spacing:.325em;margin-top:6px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:49px;height:51px;stroke-width:1.8}
+nav,.tools,button{display:flex;align-items:center;justify-content:center;pointer-events:auto}
+.tools{gap:12px}
+button{position:relative;color:inherit;background:transparent;font:500 14px inherit;font-family:inherit;font-size:14px;letter-spacing:.05em;border:0;cursor:pointer;transition:background .22s,transform .22s;gap:9px;height:44px;padding:0 17px;border-radius:24px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+nav,.tools button{backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);background:var(--glass);border:1px solid #ffffff52;box-shadow:inset 0 1px 1px #ffffff1a,0 6px 26px #17244325}
+.tools button{width:44px;padding:0;background:#23345a40}
+button:focus-visible{outline:2px solid #fff}
+button:active{transform:scale(.91)}
+@media(hover:hover){button:hover,.tools button:hover{background:#ffffff30}
+button:after{content:attr(aria-label);position:absolute;bottom:calc(100% + 18px);background:#101930bc;border-radius:7px;padding:6px 11px;font:12px system-ui;opacity:0;visibility:hidden;transition:.2s;pointer-events:none}
+.tools button:after{top:calc(100% + 10px);bottom:auto;right:0}
+button:hover:after{opacity:1;visibility:visible;transition-delay:.45s}}
+footer{position:fixed;bottom:calc(4.6vh + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+nav{padding:8px 13px 8px 8px;border-radius:38px;gap:3px}
+nav i{width:1px;height:19px;background:#ffffff42;margin:0 4px}
+#play{width:44px;padding:0;background:#fff;color:#243450;margin-right:6px}
+#play svg{fill:currentColor;stroke-width:1}
+#speed span{font:500 15px Arial;min-width:24px}
+#hint,#notice{font-weight:400;letter-spacing:.15em;font-size:13px;text-shadow:0 1px 5px #18254b,0 0 10px #18254b;transition:opacity .4s}
+#hint{margin-bottom:18px}
+#notice{opacity:0;position:fixed;bottom:calc(4.6vh + env(safe-area-inset-bottom) + 86px);left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font:18px serif;letter-spacing:.15em;background:#394a8a;transition:opacity .5s}
+@media(max-width:620px){
+.brand{gap:8px}.brand svg{width:34px;height:40px}small{font-size:7.5px;letter-spacing:.28em;margin-top:4px}
+.tools{gap:7px}.tools button{height:36px;width:36px}.tools svg{width:18px}
+nav{padding:6px;gap:1px}nav button{padding:0 10px;font-size:12px;gap:5px}nav i{margin:0 1px}
+#play{height:38px;width:38px;margin:0 2px 0 0}#speed span{font-size:13px;min-width:20px}
+nav svg{width:18px}#hint{font-size:11px}
+}
+@media(max-width:385px){nav button{padding:0 7px}#speed svg{display:none}}
+@media(max-height:480px){header{top:12px}.brand{transform:scale(.78);transform-origin:left}footer{bottom:12px}nav{padding:4px}#hint{display:none}}
+</style>
+</head>
+<body>
+<canvas id="sea" aria-label="海上列车三维场景，拖动环视，滚轮或双指缩放"></canvas><div class="veil"></div>
+<header>
+<div class="brand"><svg viewBox="0 0 50 52"><path d="M10 32V15Q10 6 25 6T40 15V32Q40 36 35 36H15Q10 36 10 32Z M11 24H39M25 15V24M11 15H39M21 10.5H29M15 36L11 41M35 36L39 41M5 43Q10 39 15 42T25 42T35 42T45 42M5 48Q10 44 15 47T25 47T35 47T45 47"/><circle cx="16" cy="30" r="1.5"/><circle cx="34" cy="30" r="1.5"/></svg><div><h1>海上列车</h1><small>OCEAN EXPRESS</small></div></div>
+<div class="tools">
+<button id="audio" aria-label="开启环境音"></button>
+<button id="photo" aria-label="保存风景照"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18V9Q2 7 3 7Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="full" aria-label="进入全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+</div>
+</header>
+<footer>
+<div id="hint">拖动环视　·　滚轮缩放</div>
+<nav aria-label="列车控制">
+<button id="play" aria-label="暂停行驶"></button>
+<button id="speed" aria-label="切换车速"><svg viewBox="0 0 24 24"><path d="M4 19A10 10 0 1 1 20 19ZM12 15L17 9M6 11L7 12M12 7V8"/><circle cx="12" cy="15" r="1"/></svg><span>1×</span></button>
+<i></i>
+<button id="view" aria-label="切换视角"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10L22 7V17L16 14"/></svg><span>追随</span></button>
+<i></i>
+<button id="light" aria-label="切换时段"></button>
+<i></i>
+<button id="horn" aria-label="列车鸣笛"><svg viewBox="0 0 24 24"><path d="M3 10H8L16 5V19L8 14H3ZM7 15L9 20H6L4 15M20 9Q23 12 20 15M8 10V14"/></svg>鸣笛</button>
+</nav>
+</footer>
+<div id="notice" role="status"></div>
+<div id="loading">海上列车 · 即将出发</div>
+<!--app-->
+</body>
+</html>
